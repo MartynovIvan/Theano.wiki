@@ -1,4 +1,5 @@
  # (c) http://deeplearning.net/software/theano/tutorial/examples.html
+
 import numpy
 import theano
 import theano.tensor as T
