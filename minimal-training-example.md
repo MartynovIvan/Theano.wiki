@@ -50,15 +50,26 @@ for i in xrange(10):
     print output
 When the script is executed, the output looks like this:
 
-0.9
-8.54
-13.124
-15.8744
-17.52464
-18.514784
-19.1088704
-19.46532224
-19.679193344
-19.8075160064
+output= 0.8999999999999999
+W= [4.02000006 4.52000006]
+output= 8.540000113844872
+W= [6.31200007 6.81200007]
+output= 13.124000136613844
+W= [7.68720006 8.18720006]
+output= 15.874400122952459
+W= [8.51232005 9.01232005]
+output= 17.524640098361967
+W= [9.00739204 9.50739204]
+output= 18.514784073771477
+W= [9.30443523 9.80443523]
+output= 19.10887045311546
+W= [9.48266114 9.98266114]
+output= 19.46532227718082
+W= [ 9.58959668 10.08959668]
+output= 19.67919336949542
+W= [ 9.65375801 10.15375801]
+output= 19.80751602360941
+W= [ 9.69225481 10.19225481]
+
 The first time the function is called, the output value is still 0.9 (like in the previous example), because the updates have not been applied yet. But with each consecutive step, the output value becomes closer and closer to the desired target 20.77
 
