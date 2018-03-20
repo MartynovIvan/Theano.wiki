@@ -1,0 +1,27 @@
+RNN Classifier Example
+-------------------------
+
+Now let's try a real task of realistic size - sentiment classification on the Stanford sentiment corpus.
+We will use a recurrent neural network for this, to show how they work in Theano.
+
+The task is to classify sentences into 5 classes, based on their fine-grained sentiment (very negative, slightly negative, neutral, slightly positive, very positive).
+We use the dataset published in "Recursive Deep Models for Semantic Compositionality Over a Sentiment Treebank" (Socher et al., 2013).
+
+Start by downloading the dataset from [http://nlp.stanford.edu/sentiment/](http://nlp.stanford.edu/sentiment/) (the main zip file) and unpack it somewhere.
+Then, create training and test splits in the format that is more suitable for us, using the provided script in this repository:
+
+	python stanford_sentiment_extractor.py 1 full /path/to/sentiment/dataset/ > data/sentiment.train.txt
+	python stanford_sentiment_extractor.py 2 full /path/to/sentiment/dataset/ > data/sentiment.test.txt
+
+Now we can run the classifier with:
+
+	python rnnclassifier.py data/sentiment.train.txt data/sentiment.test.txt
+
+The code will train for 3 passes over the training data, and will then print performance on the test data. 
+
+	Epoch: 0	Cost: 25929.9481023	Accuracy: 0.286633895131
+	Epoch: 1	Cost: 21541.7328736	Accuracy: 0.35779494382
+	Epoch: 2	Cost: 17857.7320117	Accuracy: 0.443586142322
+	Test_cost: 4934.24376649	Test_accuracy: 0.349773755656
+
+The accuracy on the test set is about 38%, which isn't a great result. But it is quite a difficult task - the current state-of-the-art system ([Tai ei al., 2015](https://aclweb.org/anthology/P/P15/P15-1150.pdf)) achieves 50.9% accuracy, using a large amount of additional phrase-level annotations, and a much bigger network based on LSTMs and parse trees. As there are 5 classes to choose from, a random system would get 20% accuracy.
