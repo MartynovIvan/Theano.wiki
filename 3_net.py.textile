@@ -30,6 +30,46 @@ If we take an input of [1, 2, 3, 4, 1, 2, 3], the softmax of that is [0.024, 0.0
 Training method:
 
 
+def sgd(cost, params, lr=0.05):
+    grads = T.grad(cost=cost, wrt=params)
+    updates = []
+    for p, g in zip(params, grads):
+        updates.append([p, p - g * lr])
+    return updates
+
+
+It is used a sgd training method. 
+From Wikipedia, the free encyclopedia
+
+Stochastic gradient descent (often shortened to SGD), also known as incremental gradient descent, is a stochastic approximation of the gradient descent optimization and iterative method for minimizing an objective function that is written as a sum of differentiable functions. In other words, SGD tries to find minima or maxima by iteration.
+
+In stochastic (or "on-line") gradient descent, the true gradient of Q ( w ). Q(w) is approximated by a gradient at a single example:
+
+    w := w − η ∇ Q i ( w ) . 
+
+As the algorithm sweeps through the training set, it performs the above update for each training example. Several passes can be made over the training set until the algorithm converges. If this is done, the data can be shuffled for each pass to prevent cycles. Typical implementations may use an adaptive learning rate so that the algorithm converges.
+A compromise between computing the true gradient and the gradient at a single example is to compute the gradient against more than one training example (called a "mini-batch") at each step. This can perform significantly better than "true" stochastic gradient descent described, because the code can make use of vectorization libraries rather than computing each step separately. It may also result in smoother convergence, as the gradient computed at each step uses more training examples.
+
+Cost function:
+
+cost = T.mean(T.nnet.categorical_crossentropy(py_x, Y))
+
+In information theory, the cross entropy between two probability distributions p and q. q over the same underlying set of events measures the average number of bits needed to identify an event drawn from the set, if a coding scheme is used that is optimized for an "unnatural" probability distribution q, rather than the "true" distribution p.
+
+When we develop a probabilistic model over mutually exclusive classes, we need a way to measure the difference between predicted probabilities y^ and ground-truth probabilities y, and during training we try to tune parameters so that this difference is minimized. 
+In this post we saw that cross entropy is a reasonable choice.
+From one perspective, minimizing cross entropy lets us find a y^
+that requires as few extra bits as possible when we try to encode symbols from y using y^.
+From another perspective, minimizing cross entropy is equivalent to minimizing the negative log likelihood of our data, which is a direct measure of the predictive power of our model.
+
+Data putting:
+
+for i in range(100):
+    for start, end in zip(range(0, len(trX), 128), range(128, len(trX), 128)):
+        cost = train(trX[start:end], trY[start:end])
+
+Data is put to the network by batches of 128 sections for training set (source image array and classifier)
+and the process repeats 100 times
 
 Output of the program:
 
@@ -45,6 +85,8 @@ np.argmax(teY, axis=1) =  [7 2 1 ... 4 5 6]
 predict(teX) =  [7 2 1 ... 4 5 6]
 np.mean(np.argmax(teY, axis=1) == predict(teX)) =  0.868
 ---
+
+... 
 np.argmax(teY, axis=1) =  [7 2 1 ... 4 5 6]
 predict(teX) =  [7 2 1 ... 4 5 6]
 np.mean(np.argmax(teY, axis=1) == predict(teX)) =  0.8835
@@ -79,5 +121,6 @@ np.mean(np.argmax(teY, axis=1) == predict(teX)) =  0.9093
 ---
 np.argmax(teY, axis=1) =  [7 2 1 ... 4 5 6]
 predict(teX) =  [7 2 1 ... 4 5 6]
-np.mean(np.argmax(teY, axis=1) == predict(teX)) =  0.9107
----
+np.mean(np.argmax(teY, axis=1) == predict(teX)) =  0.910
+
+0.91 is a mean of similarity from training set to predicted values.
